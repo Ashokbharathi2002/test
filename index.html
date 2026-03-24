@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Dev Interview Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+            </div>
+            <h1>Interview Assessment</h1>
+            <p>Test your knowledge with 50 essential questions on HTML, CSS, JavaScript, and Web concepts.</p>
+            <div class="test-info">
+                <span>⏱️ 30 Minutes</span>
+                <span>📝 50 Questions</span>
+                <span>🎯 Passing Score: 70%</span>
+            </div>
+
+            <form id="candidate-form" class="candidate-form">
+                <div class="form-group">
+                    <label for="candidate-name">Full Name</label>
+                    <input type="text" id="candidate-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="candidate-email">Email Address</label>
+                    <input type="email" id="candidate-email" required placeholder="Enter your email address">
+                </div>
+                <div class="form-group">
+                    <label for="candidate-phone">Phone Number</label>
+                    <input type="tel" id="candidate-phone" required placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="candidate-course">Course</label>
+                    <input type="text" id="candidate-course" required placeholder="Enter your course">
+                </div>
+                <div class="form-group">
+                    <label for="candidate-department">Department</label>
+                    <input type="text" id="candidate-department" required placeholder="Enter your department">
+                </div>
+                <div class="form-group">
+                    <label for="test-type">Assessment Module</label>
+                    <select id="test-type" required>
+                        <option value="web">Web Development (50 Questions)</option>
+                        <option value="excel">Microsoft Excel (50 Questions)</option>
+                    </select>
+                </div>
+                <button type="submit" id="start-btn" class="primary-btn">Start Interview Test</button>
+            </form>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="header-top">
+                    <div class="timer-container">
+                        ⏱️ <span id="time-left">30:00</span>
+                    </div>
+                    <div class="question-tracker">
+                        Question <span id="current-q-num">1</span> of <span id="total-q-num">50</span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">Question text goes here?</h2>
+            </div>
+
+            <div class="options-container" id="options-container">
+                <!-- Options will be dynamically injected here -->
+            </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="primary-btn" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="trophy-icon">🏆</div>
+            <h2 id="result-title">Assessment Complete!</h2>
+            <div class="score-container">
+                <div class="score-circle">
+                    <span id="score-text">0%</span>
+                </div>
+            </div>
+            <p id="score-message" class="score-message">Great effort!</p>
+            <p class="score-details">You got <span id="correct-answers">0</span> out of <span
+                    id="total-questions">50</span> correct.</p>
+            <button id="retake-btn" class="outline-btn">Retake Test</button>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="excelQuestions.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
